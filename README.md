@@ -19,3 +19,7 @@ Tables are created on first start and all begin with `wl_`.
     DATABASE_URL=postgres://user:pass@localhost/workouts npm start
 
 `npm test` needs `DATABASE_URL` pointing at a throwaway database.
+
+## Exercise coach
+
+`public/brain.js` reads an exercise name and works out the muscles and the share of body weight it moves. It is a set of rules that runs in the browser, so it needs no key and costs nothing. The regular, knee, incline and decline push-up shares come from Ebben et al. (2011); the rest are estimates. Anything a person corrects is saved in their settings.

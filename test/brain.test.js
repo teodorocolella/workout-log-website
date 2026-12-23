@@ -1,0 +1,11 @@
+import { test } from 'node:test'; import assert from 'node:assert/strict'; import { readFileSync } from 'node:fs'; import vm from 'node:vm';
+const ctx = { window: {} }; vm.runInNewContext(readFileSync(new URL('../public/brain.js', import.meta.url), 'utf8'), ctx); const { brain } = ctx.window;
+const first = n => brain(n)?.m[0], share = n => brain(n)?.b;
+test('recognises muscles from many names', () => {
+  for (const [n, m] of Object.entries({ 'Bench press': 'Chest', 'DB bench': 'Chest', 'incline dumbell press': 'Chest', 'OHP': 'Shoulders', 'seated shoulder press': 'Shoulders', 'RDL': 'Hamstrings', 'barbell rows': 'Upper back', 'Lat pull-downs': 'Upper back', 'hammer curls': 'Biceps', 'leg curls': 'Hamstrings', 'lateral raises': 'Shoulders', 'leg raises': 'Core', 'calf raises': 'Calves', 'Bulgarian split squats': 'Quads', 'skullcrushers': 'Triceps', 'Tricep pushdown': 'Triceps', 'glute kickbacks': 'Glutes', 'tricep kickback': 'Triceps', 'hip thrusts': 'Glutes', 'deadlfit': 'Lower back', 'pushups': 'Chest', 'press ups': 'Chest', 'Pull ups': 'Upper back', 'chinups': 'Upper back', 'cable flys': 'Chest', 'reverse fly': 'Shoulders', 'sit-ups': 'Core', 'crunches': 'Core', 'lunges': 'Quads', 'russian twists': 'Core', 'overhead tricep extension': 'Triceps', 'back extensions': 'Lower back', 'dips': 'Chest', 'goblet squats': 'Quads', 'push press': 'Shoulders', 'burpees': 'Chest', 'preacher curl': 'Biceps', 'leg press': 'Quads', 'box jumps': 'Quads', 'hanging knee raises': 'Core', 'kettlebell swings': 'Glutes', 'upright rows': 'Shoulders', 'dumbbell shrugs': 'Traps', 'chest press machine': 'Chest', 'decline bench press': 'Chest', 'pec deck': 'Chest', 'wrist curls': 'Forearms' })) assert.equal(first(n), m, n);
+});
+test('knows how much body weight moves', () => {
+  for (const [n, b] of Object.entries({ 'Push-up': .64, 'pushups': .64, 'knee push ups': .49, 'push-ups on knees': .49, 'incline pushups': .55, 'decline push-up': .7, 'Pull-up': 1, 'Bench press': 0, 'air squats': .7, 'Lateral raise': 0, 'Plank': 0 })) assert.equal(share(n), b, n);
+  assert.ok(brain('planks').hold); assert.ok(brain('Wall sits').hold); assert.ok(brain('Squat').opt); assert.ok(!brain('Dips').opt);
+});
+test('says when it does not know', () => { for (const n of ['zorp', 'my cable thing', 'x', '']) assert.equal(brain(n), null, n); });
