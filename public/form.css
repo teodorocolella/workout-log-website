@@ -1,0 +1,14 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1215);--ink:light-dark(#1f1115,#fbeef1);--soft:light-dark(#6a5359,#c3a8af);--line:light-dark(#e8dbde,#432f35);--wall:light-dark(#ffb8c6,#4a1a29);--red:light-dark(#c9202f,#ff7f86)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;display:flex}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0}h1{font-size:46px}h2{font-size:30px}p{margin:0}
+#art{flex:1;background:#ffb8c6;display:grid;place-items:center;overflow:hidden}#art img{width:min(100%,560px);display:block}
+main{flex:0 1 480px;padding:32px max(6vw,20px);align-self:center}main.wide{flex:0 1 680px;margin:auto;align-self:start}
+form,section{display:grid;gap:14px}main.wide section{border-top:1px solid var(--line);padding:26px 0;margin-top:26px}main.wide #rec+section{margin-top:26px}
+label{font-weight:600;font-size:15px;display:block}input{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 11px;font:inherit;font-size:16px;color:inherit;background:var(--bg);border:1.5px solid #8d8187;border-radius:6px}
+button,.file{font:inherit;font-weight:600;color:inherit;min-height:46px;padding:9px 16px;border:1.5px solid var(--ink);border-radius:6px;background:none;cursor:pointer}
+.go{background:var(--ink);color:var(--bg)}.link{border:0;min-height:44px;text-decoration:underline;text-underline-offset:3px}button:disabled{opacity:.5}.bad{border-color:var(--red);color:var(--red)}
+.r{display:flex;flex-wrap:wrap;gap:12px}.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;margin:0;opacity:0;height:100%;cursor:pointer}
+:focus-visible,.file:focus-within{outline:3px solid #4a86ee;outline-offset:2px}a{color:inherit;font-weight:600;display:inline-block;padding:10px 0}
+#err{color:var(--red);font-weight:600}#msg{font-weight:600;min-height:1.5em}#code{font:700 21px/1.4 ui-monospace,Menlo,monospace;background:var(--wall);padding:16px;border-radius:8px;overflow-wrap:anywhere;user-select:all}
+@media(max-width:760px){body{flex-direction:column}#art{flex:none;height:230px}#art img{width:300px}main{flex:none;width:100%;align-self:stretch;padding-top:26px}body:has(main.wide){display:block}main.wide{max-width:680px}}

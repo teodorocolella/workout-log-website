@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your account</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workouts">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffb8c6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4a1a29">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/form.css"></head><body><main class="wide"><a href="/">← Back to your log</a><h1>Your account</h1><p>Signed in as <b id="me"></b></p><p id="msg" role="status"></p><section id="rec" hidden><h2>Save your recovery code</h2><p>If you forget your password, this code is the only way back in. Keep it somewhere safe. It won’t be shown again.</p><p id="code"></p><button type="button" id="copy">Copy code</button><button type="button" id="done" class="go">I’ve saved it</button></section>
+<section><h2>Backup</h2><p>Download everything you’ve logged, or add workouts from a backup file. Entries with the same ID are replaced.</p><div class="r"><button id="exp">Download backup</button><label class="file">Add from a backup<input type="file" id="imp" accept=".json,application/json"></label></div></section>
+<section><h2>Change password</h2><form id="pf"><input type="email" id="un" autocomplete="username" hidden><label>Current password<input id="p1" type="password" autocomplete="current-password" required></label><label>New password (at least 10 characters)<input id="p2" type="password" autocomplete="new-password" minlength="10" maxlength="200" required></label><button>Change password</button></form><p>This signs out your other devices and gives you a new recovery code.</p></section>
+<section><h2>Sign out</h2><button id="out">Sign out on this device</button></section>
+<section><h2>Delete account</h2><p>This permanently deletes your account and every workout in it. Download a backup first if you want to keep them.</p><form id="df"><label>Your password<input id="p3" type="password" autocomplete="current-password" required></label><button class="bad">Delete my account</button></form></section></main><script type="module" src="/account.js"></script></body></html>

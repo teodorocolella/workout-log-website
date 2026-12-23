@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in to Workout log</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workouts">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffb8c6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#4a1a29">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/form.css"></head><body><div id="art"><img src="/icon-512.png" alt=""></div><main>
+<form id="f"><h1 id="h">Workout log</h1><p id="s">Sign in to see your workouts.</p>
+<label>Email<input id="email" name="email" type="email" autocomplete="username" required></label>
+<label id="rl" hidden>Recovery code<input id="recovery" autocomplete="off"></label>
+<label><span id="pl">Password</span><input id="password" name="password" type="password" autocomplete="current-password" maxlength="200" required></label>
+<label id="cl" hidden>Invite code<input id="invite" autocomplete="off"></label>
+<p id="err" role="alert"></p><button class="go" id="go">Sign in</button>
+<button type="button" class="link" id="swap">Create an account</button><button type="button" class="link" id="forgot">Forgot your password?</button></form><section id="rec" hidden><h2>Save your recovery code</h2><p>If you forget your password, this code is the only way back in. Keep it somewhere safe. It won’t be shown again.</p><p id="code"></p><button type="button" id="copy">Copy code</button><button type="button" id="done" class="go">I’ve saved it</button></section></main><script type="module" src="/login.js"></script></body></html>
