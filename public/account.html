@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Workouts">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1626">
+<script src="/theme.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Barlow:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/form.css"></head><body><main class="wide"><a href="/">← Back to your log</a><h1>Your account</h1><p>Signed in as <b id="me"></b></p><p id="msg" role="status"></p><section id="rec" hidden><h2>Save your recovery code</h2><p>If you forget your password, this code is the only way back in. Keep it somewhere safe. It won’t be shown again.</p><p id="code"></p><button type="button" id="copy">Copy code</button><button type="button" id="done" class="go">I’ve saved it</button></section>
 <section><h2>Backup</h2><p>Download everything you’ve logged, or add workouts from a backup file. Entries with the same ID are replaced.</p><div class="r"><button id="exp">Download backup</button><label class="file">Add from a backup<input type="file" id="imp" accept=".json,application/json"></label></div></section>

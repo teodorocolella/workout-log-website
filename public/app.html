@@ -9,15 +9,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Workouts">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#bcd5ff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17326e">
+<meta name="theme-color" data-wall media="(prefers-color-scheme: light)" content="#bcd5ff">
+<meta name="theme-color" data-wall media="(prefers-color-scheme: dark)" content="#17326e">
+<script src="/theme.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#0f1626);--ink:light-dark(#111b33,#edf2fd);--soft:light-dark(#52607e,#a9b7d6);--line:light-dark(#dbe3f1,#2a3755);--mute:light-dark(#e9eff9,#1d2842);
---wall:light-dark(#bcd5ff,#17326e);--floor:light-dark(#111b33,#080d19);--steel:light-dark(#7a869f,#9aa7c2);--accent:light-dark(#1f5fd6,#5b95f5);
+--wall:light-dark(#bcd5ff,#17326e);--floor:light-dark(#111b33,#080d19);--steel:light-dark(#7a869f,#9aa7c2);--accent:light-dark(#1f5fd6,#5b95f5);--skin:light-dark(#cdd7e8,#34425f);--rest:light-dark(#b3bfd3,#4e5e80);--deep:#111b33;--pale:#edf2fd;--card:#bcd5ff;--night:#10234d;--glow:#9cc2ff;--dim:#4a639c;--hot:#1f5fd6;
 --strength:light-dark(#d92b3a,#e5484d);--cardio:light-dark(#1f5fd6,#4a86ee);--sport:light-dark(#e0a100,#c98f00);--mobility:light-dark(#16875a,#2a9a68);
 --h1:light-dark(#bcd5ff,#234178);--h2:light-dark(#7aa9f7,#3565bd);--h3:light-dark(#1f5fd6,#5b95f5);--h4:light-dark(#0d3180,#b9d3ff)}
+:root[data-color=pink]{--bg:light-dark(#fff,#1b1215);--ink:light-dark(#1f1115,#fbeef1);--soft:light-dark(#6a5359,#c3a8af);--line:light-dark(#e8dbde,#432f35);--mute:light-dark(#f1e7e9,#33242a);
+--wall:light-dark(#ffb8c6,#4a1a29);--floor:light-dark(#1f1115,#0e080a);--steel:light-dark(#8d8187,#a99da2);
+--accent:var(--strength);--skin:light-dark(#dccbd0,#4a363d);--rest:light-dark(#c4b0b6,#69525a);--deep:#1f1115;--pale:#fbeef1;--card:#ffb8c6;--night:#3a1520;--glow:#ffb8c6;--dim:#8a4a5a;--hot:#d92b3a;
+--h1:light-dark(#ffc9d2,#5e2430);--h2:light-dark(#f78c9b,#96323f);--h3:light-dark(#d92b3a,#d64350);--h4:light-dark(#8a1020,#ff9aa5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -46,9 +51,9 @@ input[type=range]{padding:0;border:0;accent-color:var(--accent)}
 #hero h1{margin-bottom:6px}#sub{min-height:1.5em}
 #bar{display:block;width:100%;height:300px;margin-top:10px}
 #bar g[data-id]{cursor:pointer}
-#floor{background:var(--floor);color:#edf2fd;padding:14px 0}
-#floor button{border-color:#edf2fd}#floor .step{width:44px;padding:0;font-size:20px}
-#note{background:var(--sport);color:#111b33;padding:10px max(5vw,16px)}#note button{border-color:#111b33}
+#floor{background:var(--floor);color:var(--pale);padding:14px 0}
+#floor button{border-color:var(--pale)}#floor .step{width:44px;padding:0;font-size:20px}
+#note{background:var(--sport);color:var(--deep);padding:10px max(5vw,16px)}#note button{border-color:var(--deep)}
 /* key */
 .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}.key span{display:flex;align-items:center;gap:7px}
 i.sw{width:13px;height:13px;border-radius:3px;flex:none;display:inline-block}
@@ -59,7 +64,7 @@ i.sw{width:13px;height:13px;border-radius:3px;flex:none;display:inline-block}
 /* muscles */
 #body{display:flex;justify-content:center;gap:12px;background:var(--mute);border-radius:10px;padding:18px 8px}
 #body svg{height:clamp(330px,46vw,470px);max-width:48%}
-.skin{fill:light-dark(#cdd7e8,#34425f)}.mus{stroke:var(--mute);stroke-width:1.5}
+.skin{fill:var(--skin)}.mus{stroke:var(--mute);stroke-width:1.5}
 .mrow{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:12px;align-items:center;padding:5px 0;font-size:15px}
 .mrow b{font-weight:600}.mrow span:last-child{text-align:right;color:var(--soft)}
 .track{height:10px;background:var(--mute);border-radius:3px}.track div{height:100%;border-radius:0 4px 4px 0}
@@ -84,7 +89,7 @@ i.sw{width:13px;height:13px;border-radius:3px;flex:none;display:inline-block}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:10px 0;font-weight:600}
 /* form */
 dialog{width:min(640px,100%);max-width:100%;max-height:100%;margin:auto;border:0;border-radius:12px;padding:0;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:#111b33b3}
+dialog::backdrop{background:#0a0d18b3}
 @media(max-width:600px){dialog{height:100%;border-radius:0}}
 #f{padding:20px;display:grid;gap:18px}#f label,fieldset legend{font-weight:600;font-size:15px}
 fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:6px}
@@ -99,13 +104,13 @@ fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:6px}
 #err,.errp{color:var(--strength);font-weight:600}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:var(--bg);padding:7px 10px;border-radius:6px;font-size:14px;white-space:pre-line;max-width:240px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 10px 8px 18px;border-radius:8px;display:flex;gap:10px;align-items:center;width:max-content;max-width:92vw}#toast button{border-color:var(--bg)}
-.empty .full{display:none}
+.empty .full{display:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #nav{border-bottom:1px solid var(--line)}#nav .in{display:flex;gap:4px;padding:0 max(5vw,16px);max-width:calc(1240px + 10vw)}
 #nav a:first-child{margin-left:-10px}#nav a{flex:none;color:inherit;text-decoration:none;font-weight:600;font-size:15px;padding:12px 10px;min-height:44px}#nav a:hover{text-decoration:underline;text-underline-offset:4px}
 section{scroll-margin-top:8px}
 #rc{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:20px;padding-bottom:12px}
 .rc{flex:0 0 min(290px,82%);height:390px;scroll-snap-align:start;border-radius:12px;padding:22px;display:flex;flex-direction:column;color:#fff;overflow:hidden}
-.rc.k{color:#111b33}.rc p{font-size:17px;line-height:1.35}.rc .big{font-size:58px;margin:4px 0 6px;overflow-wrap:anywhere}.rc .big.s{font-size:42px}.rc .pic{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:14px;min-height:0}
+.rc.k{color:var(--deep)}.rc p{font-size:17px;line-height:1.35}.rc .big{font-size:58px;margin:4px 0 6px;overflow-wrap:anywhere}.rc .big.s{font-size:42px}.rc .pic{flex:1;display:flex;align-items:flex-end;justify-content:center;gap:4px;margin-top:14px;min-height:0}
 .pic svg{height:100%;max-width:100%}
 .goal{padding:16px 0;border-top:1px solid var(--line)}.goal .g{position:relative;height:18px;background:var(--mute);border-radius:4px;margin:10px 0 6px}.goal .g div{height:100%;background:var(--accent);border-radius:0 4px 4px 0}
 .goal .g i{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
@@ -141,7 +146,7 @@ section{scroll-margin-top:8px}
 <section class="band full" id="tot"><div class="in"><h2>Everything so far</h2><div class="g" id="tots"></div></div></section>
 <section class="band full" id="history"><div class="in"><h2>All workouts</h2><div class="pick" style="margin-bottom:16px"><input id="q" type="search" placeholder="Search exercises or notes" aria-label="Search workouts"><select id="fk" aria-label="Filter by activity"></select></div><div id="list"></div><button id="all" hidden>Show more</button></div></section>
 </main>
-<footer class="band"><div class="in row"><label for="units">Units</label><select id="units" style="width:auto"><option value="m">kg and km</option><option value="i">lb and miles</option></select><a href="/account" style="margin-left:auto;color:inherit;font-weight:600;padding:10px 0">Account and backup</a></div></footer>
+<footer class="band"><div class="in row"><label for="units">Units</label><select id="units" style="width:auto"><option value="m">kg and km</option><option value="i">lb and miles</option></select><fieldset class="row" style="margin-left:12px"><legend class="vh">Color</legend><span aria-hidden="true">Color</span><div class="chips"><label><input type="radio" name="color" value="blue"><span><i class="sw" style="background:#1f5fd6"></i>Blue</span></label><label><input type="radio" name="color" value="pink"><span><i class="sw" style="background:#ff9db0"></i>Pink</span></label></div></fieldset><a href="/account" style="margin-left:auto;color:inherit;font-weight:600;padding:10px 0">Account and backup</a></div></footer>
 <dialog id="dlg" aria-labelledby="ft"><form id="f" novalidate>
 <div class="row apart"><h2 id="ft">Log a workout</h2><button type="button" id="x">Cancel</button></div>
 <fieldset><legend>Start from a template</legend><div class="chips" id="tpls"></div></fieldset>
