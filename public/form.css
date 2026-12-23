@@ -11,4 +11,4 @@ button,.file{font:inherit;font-weight:600;color:inherit;min-height:46px;padding:
 .r{display:flex;flex-wrap:wrap;gap:12px}.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;margin:0;opacity:0;height:100%;cursor:pointer}
 :focus-visible,.file:focus-within{outline:3px solid #4a86ee;outline-offset:2px}a{color:inherit;font-weight:600;display:inline-block;padding:10px 0}
 #err{color:var(--red);font-weight:600}#msg{font-weight:600;min-height:1.5em}#code{font:700 21px/1.4 ui-monospace,Menlo,monospace;background:var(--wall);padding:16px;border-radius:8px;overflow-wrap:anywhere;user-select:all}
-@media(max-width:760px){body{flex-direction:column}#art{flex:none;height:230px}#art img{width:300px}main{flex:none;width:100%;align-self:stretch;padding-top:26px}body:has(main.wide){display:block}main.wide{max-width:680px}}
+@media(max-width:760px){body{flex-direction:column}#art{flex:none;height:230px}#art img{width:230px}main{flex:none;width:100%;align-self:stretch;padding-top:26px}body:has(main.wide){display:block}main.wide{max-width:680px}}
