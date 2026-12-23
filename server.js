@@ -4,8 +4,22 @@ import { scrypt as scryptCb, randomBytes, timingSafeEqual, createHash } from 'no
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
 
-const { DATABASE_URL, SIGNUP_CODE, PORT = 3000, NODE_ENV } = process.env;
-if (!DATABASE_URL) { console.error('Set DATABASE_URL to your Postgres connection string.'); process.exit(1); }
+const { SIGNUP_CODE, PORT = 3000, NODE_ENV } = process.env;
+// Accept the database address with stray spaces or quotes, or saved under a different name.
+const tidy = v => String(v ?? '').trim().replace(/^DATABASE_URL\s*=\s*/i, '').replace(/^["']|["']$/g, '').trim();
+const isDb = v => /^postgres(ql)?:\/\/\S+$/i.test(v) && URL.canParse(v);
+const DB_KEY = isDb(tidy(process.env.DATABASE_URL)) ? 'DATABASE_URL' : Object.keys(process.env).find(k => isDb(tidy(process.env[k])));
+if (!DB_KEY) {
+  // Names only: values can hold passwords.
+  const near = Object.keys(process.env).filter(k => /data|postgres|url|^pg|db/i.test(k) && !/^(RENDER|npm_)/i.test(k));
+  console.error('No database address found.');
+  if ('DATABASE_URL' in process.env) console.error(tidy(process.env.DATABASE_URL) ? 'DATABASE_URL is set, but its value is not a full address starting with postgresql://' : 'DATABASE_URL is set, but its value is empty.');
+  else console.error('DATABASE_URL is not set on this web service.' + (near.length ? ' Similar names that are set: ' + near.join(', ') : ''));
+  console.error('In Render: open this web service, then Environment, and set DATABASE_URL to the Internal Database URL of your Postgres database.');
+  process.exit(1);
+}
+const DATABASE_URL = tidy(process.env[DB_KEY]);
+if (DB_KEY !== 'DATABASE_URL') console.log(`Using the database address saved as ${DB_KEY}.`);
 const PROD = NODE_ENV === 'production' || !!process.env.RENDER;
 const PUB = fileURLToPath(new URL('./public/', import.meta.url));
 
