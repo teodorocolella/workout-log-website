@@ -120,7 +120,10 @@ section{scroll-margin-top:8px}
 #wf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin-top:16px;max-width:560px}#wf label,#gf label{font-weight:600;font-size:15px}
 @media(max-width:480px){#wf{grid-template-columns:repeat(2,minmax(0,1fr))}#wf button{grid-column:1/-1}}
 #gf{padding:20px;display:grid;gap:18px}.errp{color:var(--strength);font-weight:600}
-#tpls .t{display:flex}#tpls button{font-weight:500;border-color:var(--steel)}#tpls .rm{padding:0;width:44px;margin-left:-1.5px;border-radius:0 6px 6px 0}#tpls.ed .t button:first-child{border-radius:6px 0 0 6px}#tpls:not(.ed) .rm{display:none}
+#tpls button{font-weight:500;border-color:var(--steel)}#tf{padding:20px;display:grid;gap:18px}#tf label,#tf legend{font-weight:600;font-size:15px}#texs .ex{grid-template-columns:minmax(0,1fr) 64px 64px 44px}
+@media(max-width:480px){#texs .ex{grid-template-columns:repeat(2,minmax(0,1fr)) 44px}}
+#tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 32px;margin-top:16px}.tc{border-top:1px solid var(--line);padding:16px 0;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}.tc .row{margin-top:auto;padding-top:10px}
+#acts .grp{display:contents}#acts .grp p{display:none}#acts.all .grp{display:flex;flex-wrap:wrap;gap:7px;width:100%}#acts.all .grp p{display:block;width:100%;max-width:none;font-size:14px;margin-top:6px}#acts:not(.all) label:not(.fav):not(:has(:checked)){display:none}#more-acts{border-style:dashed}
 
 </style></head><body>
 <header id="hero"><div class="in"><div class="row apart"><div><h1 id="head">Workout log</h1><p id="sub">Loading your workouts…</p></div>
@@ -129,11 +132,12 @@ section{scroll-margin-top:8px}
 <div id="floor"><div class="in row apart" style="padding:0 max(5vw,16px);max-width:calc(1240px + 10vw)"><div class="key" id="key"></div>
 <div class="row"><span>Weekly goal</span><button class="step" id="less" aria-label="Lower goal">−</button><b id="goal">4</b><button class="step" id="more" aria-label="Raise goal">+</button></div></div></div>
 <div id="note" class="row apart" role="status" hidden><span></span><button hidden>Start my own log</button></div>
-<nav id="nav" class="full" aria-label="Sections"><div class="in scroll"><a href="#recap">Recap</a><a href="#year">Calendar</a><a href="#goals">Goals</a><a href="#muscles">Muscles</a><a href="#progress">Progress</a><a href="#patterns">Patterns</a><a href="#milestones">Badges</a><a href="#weight">Weight</a><a href="#history">History</a></div></nav>
+<nav id="nav" class="full" aria-label="Sections"><div class="in scroll"><a href="#recap">Recap</a><a href="#year">Calendar</a><a href="#templates">Templates</a><a href="#goals">Goals</a><a href="#muscles">Muscles</a><a href="#progress">Progress</a><a href="#patterns">Patterns</a><a href="#milestones">Badges</a><a href="#weight">Weight</a><a href="#history">History</a></div></nav>
 <main>
 <section class="band full" id="recap"><div class="in"><div class="row apart"><h2 id="rh"></h2><div class="row"><button id="rb" aria-label="Previous month">←</button><button id="rf" aria-label="Next month">→</button></div></div><p class="soft" id="rs"></p><div id="rc" tabindex="0" role="region" aria-label="Monthly recap cards"></div></div></section>
 <section class="band" id="year"><div class="in"><div class="row apart"><h2 id="yh">Your year</h2><div class="row"><button id="yb" aria-label="Previous year">←</button><b id="yy"></b><button id="yf" aria-label="Next year">→</button></div></div>
 <p class="soft" id="yt"></p><div class="scroll" id="hs"><svg id="heat"></svg></div><div class="key" id="hk" style="margin-top:10px"></div><div id="day"></div></div></section>
+<section class="band" id="templates"><div class="in"><div class="row apart"><h2>Templates</h2><button id="tnew">New template</button></div><p class="soft" style="margin-top:8px">Pick one and your exercises are filled in with the weights you used last time.</p><div id="tl"></div><button class="link" id="tback" hidden>Bring back Push, Pull and Leg day</button></div></section>
 <section class="band" id="goals"><div class="in"><div class="row apart"><h2 id="gh">Goals</h2><button id="gadd">Add a goal</button></div><div id="gl" style="margin-top:16px"></div></div></section>
 <section class="band full" id="muscles"><div class="in two"><div id="body"></div><div><h2 id="mh"></h2><p class="soft" style="margin:8px 0 14px">Muscles light up when you train them and fade over two weeks.</p><div id="ml"></div></div></div></section>
 <section class="band full" id="progress"><div class="in two"><div><h2>Progress</h2><div class="pick"><select id="pick" aria-label="Exercise or activity"></select><select id="met" aria-label="Measure"></select></div><p id="pt" style="margin-top:14px"></p><svg class="chart" id="line"></svg><details><summary>Show as a table</summary><div id="ptab"></div></details></div>
@@ -163,6 +167,11 @@ section{scroll-margin-top:8px}
 <label>Note (optional)<textarea id="noteI" rows="2" maxlength="1000"></textarea></label>
 <details id="td"><summary>Save this as a template</summary><div class="row" style="flex-wrap:nowrap"><input id="tn" maxlength="40" placeholder="Template name, such as Push day" aria-label="Template name"><button type="button" id="ts" style="flex:none">Save template</button></div><p id="tm" role="status" style="margin-top:8px"></p></details>
 <div class="save"><p id="err" role="alert"></p><button class="go" id="sv" style="width:100%">Save workout</button></div></form></dialog>
+<dialog id="tdlg" aria-labelledby="th"><form id="tf" novalidate><div class="row apart"><h2 id="th">New template</h2><button type="button" id="tx">Cancel</button></div>
+<label>Name<input id="tname" maxlength="40" autocomplete="off" placeholder="Such as Upper body"></label>
+<div class="two" style="gap:18px"><label>Activity<select id="ta"></select></label><label>Usual minutes (optional)<input type="number" id="tmin" inputmode="numeric" min="1" max="1440"></label></div>
+<fieldset><legend>Exercises</legend><p class="soft" style="margin-bottom:8px">You fill in the weights when you log it.</p><div id="texs"></div><button type="button" id="tadd">Add exercise</button></fieldset>
+<p class="errp" id="terr" role="alert"></p><button class="go" id="tsave">Save template</button><button type="button" class="link" id="tdel">Delete template</button></form></dialog>
 <dialog id="gdlg" aria-labelledby="gt"><form id="gf" novalidate><div class="row apart"><h2 id="gt">Add a goal</h2><button type="button" id="gx">Cancel</button></div>
 <label>Kind of goal<select id="gk"><option value="lift">Lift a weight</option><option value="dist">Go a distance in one session</option><option value="count">Do a number of workouts</option><option value="body">Reach a body weight</option></select></label>
 <label id="gel">Exercise<input id="ge" list="names" autocomplete="off"></label><label id="gal">Activity<select id="ga"></select></label>
