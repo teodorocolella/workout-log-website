@@ -62,10 +62,11 @@ i.sw{width:13px;height:13px;border-radius:3px;flex:none;display:inline-block}
 #heat rect[data-d]{cursor:pointer}#heat rect[data-d]:hover{stroke:var(--ink);stroke-width:2}
 #day{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 /* muscles */
-#body{display:flex;justify-content:center;gap:12px;background:var(--mute);border-radius:10px;padding:18px 8px}
-#body svg{height:clamp(330px,46vw,470px);max-width:48%}
-.skin{fill:var(--skin)}.mus{stroke:var(--mute);stroke-width:1.5}
-.mrow{display:grid;grid-template-columns:104px minmax(0,1fr) 104px;gap:12px;align-items:center;padding:5px 0;font-size:15px}
+#body{--off:#364468;background:#0d1529;border-radius:10px;padding:18px 8px 14px;color:var(--pale);align-self:start}:root[data-color=pink] #body{--off:#583f48;background:#1a0e12}
+#figs{display:flex;justify-content:center;gap:12px}#figs svg{height:clamp(370px,50vw,540px);max-width:49%}#figs text{fill:var(--pale)}
+.skin{fill:var(--skin)}.mus{stroke:var(--skin);stroke-width:.6}#body .skin{fill:#1d2843}:root[data-color=pink] #body .skin{fill:#33222a}#body .mus{stroke:#0d1529;stroke-width:.8;transition:fill .4s}
+.mkey{display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;margin-top:8px}.mkey i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg in oklab,var(--off),var(--hot) 55%,var(--glow))}
+.mrow{display:grid;grid-template-columns:96px minmax(0,1fr) 146px;gap:12px;align-items:center;padding:5px 0;font-size:15px}
 .mrow b{font-weight:600}.mrow span:last-child{text-align:right;color:var(--soft)}
 .track{height:10px;background:var(--mute);border-radius:3px}.track div{height:100%;border-radius:0 4px 4px 0}
 /* weeks */
@@ -143,7 +144,7 @@ section{scroll-margin-top:8px}
 <p class="soft" id="yt"></p><div class="scroll" id="hs"><svg id="heat"></svg></div><div class="key" id="hk" style="margin-top:10px"></div><div id="day"></div></div></section>
 <section class="band" id="templates"><div class="in"><div class="row apart"><h2>Templates</h2><button id="tnew">New template</button></div><p class="soft" style="margin-top:8px">Pick one and your exercises are filled in with the weights you used last time.</p><div id="tl"></div><button class="link" id="tback" hidden>Bring back Push, Pull and Leg day</button></div></section>
 <section class="band" id="goals"><div class="in"><div class="row apart"><h2 id="gh">Goals</h2><button id="gadd">Add a goal</button></div><div id="gl" style="margin-top:16px"></div></div></section>
-<section class="band full" id="muscles"><div class="in two"><div id="body"></div><div><h2 id="mh"></h2><p class="soft" style="margin:8px 0 14px">Muscles light up when you train them and fade over two weeks.</p><div id="ml"></div></div></div></section>
+<section class="band full" id="muscles"><div class="in two"><div id="body"><div id="figs"></div><p class="mkey"><span>Rested</span><i></i><span>Worked hard</span></p></div><div><h2 id="mh"></h2><p class="soft" style="margin:8px 0 14px">The harder you work a muscle, the brighter it glows. It fades over a week. Tap one to see what worked it.</p><div id="ml"></div></div></div></section>
 <section class="band full" id="progress"><div class="in two"><div><h2>Progress</h2><div class="pick"><select id="pick" aria-label="Exercise or activity"></select><select id="met" aria-label="Measure"></select></div><p id="pt" style="margin-top:14px"></p><svg class="chart" id="line"></svg><details><summary>Show as a table</summary><div id="ptab"></div></details></div>
 <div><h2>Time per week</h2><p class="soft" id="wt" style="margin-top:8px"></p><div class="key" id="wkey" style="margin-top:12px"></div><div id="weeks"></div><div id="wkl"></div></div></div></section>
 <section class="band full" id="patterns"><div class="in"><h2>Patterns</h2><p class="soft" id="pn" style="margin:8px 0 16px"></p><div class="two" id="pp" style="row-gap:0"></div></div></section>

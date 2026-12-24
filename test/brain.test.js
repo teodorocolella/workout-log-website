@@ -9,3 +9,7 @@ test('knows how much body weight moves', () => {
   assert.ok(brain('planks').hold); assert.ok(brain('Wall sits').hold); assert.ok(brain('Squat').opt); assert.ok(!brain('Dips').opt);
 });
 test('says when it does not know', () => { for (const n of ['zorp', 'my cable thing', 'x', '']) assert.equal(brain(n), null, n); });
+test('picks the exact muscles inside a group', () => {
+  const top = (n, g) => Object.entries(brain.split(n, g)).sort((a, b) => b[1] - a[1])[0][0];
+  for (const [n, g, m] of [['Bench press', 'Chest', 'Lower chest'], ['incline db press', 'Chest', 'Upper chest'], ['Dips', 'Chest', 'Lower chest'], ['Decline push-up', 'Chest', 'Upper chest'], ['Overhead press', 'Shoulders', 'Front delts'], ['Lateral raises', 'Shoulders', 'Side delts'], ['Face pulls', 'Shoulders', 'Rear delts'], ['pullups', 'Upper back', 'Lats'], ['Lat pulldown', 'Upper back', 'Lats'], ['Barbell row', 'Upper back', 'Mid back'], ['Russian twists', 'Core', 'Obliques'], ['Crunches', 'Core', 'Abs'], ['Squat', 'Quads', 'Quads'], ['hip adductor', 'Quads', 'Inner thighs'], ['hip abduction', 'Glutes', 'Side glutes'], ['tibialis raise', 'Calves', 'Shins'], ['Run', 'Calves', 'Calves'], ['Bicep curl', 'Biceps', 'Biceps']]) assert.equal(top(n, g), m, n);
+});

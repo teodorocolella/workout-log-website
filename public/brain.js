@@ -44,14 +44,34 @@ const fix = w => {
   for (const x of WORDS) if (Math.abs(x.length - w.length) < d && x[0] === w[0]) { const n = far(w, x); if (n < d) { d = n; best = x; } }
   return SHORT[best] ?? best;
 };
+const tidy = s => s.replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(fix).filter(Boolean).join(' ').replace(/press up/g, 'push up');
 const memo = new Map();
 window.brain = name => {
   const key = String(name).toLowerCase().trim();
   if (!memo.has(key)) {
-    const t = key.replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(fix).filter(Boolean).join(' ').replace(/press up/g, 'push up');
+    const t = tidy(key);
     const r = RULES.find(r => r[0].test(t));
     memo.set(key, r ? { m: r[1], b: r[2], hold: r[3] === 'hold', opt: r[3] === 'opt' } : null);
   }
   return memo.get(key);
+};
+
+// The body map is finer than the 13 groups saved with a workout. This says which muscles inside a group
+// an exercise or sport reaches, and how much. The entry with no pattern is the usual split.
+const SPLIT = {
+  Chest: [['(incline|low to high|reverse grip).*(press|fly|bench)|decline push up|pike|handstand', 'Upper chest', 1, 'Lower chest', .5], ['dip|decline|high to low|incline push up', 'Lower chest', 1, 'Upper chest', .35], ['', 'Lower chest', 1, 'Upper chest', .7]],
+  Shoulders: [['face pull|rear|reverse fly|pull apart|front lever', 'Rear delts', 1, 'Side delts', .3], ['(lateral|side|y) raise|upright row|jumping jack|jump rope|battle', 'Side delts', 1, 'Front delts', .35], ['swim|surf|paddl|tennis|badminton|baseball|softball|cricket|volleyball|lacrosse', 'Front delts', .8, 'Side delts', .6, 'Rear delts', .9], ['bench|chest|push up|dip|front raise|fly', 'Front delts', 1, 'Side delts', .15], ['', 'Front delts', 1, 'Side delts', .6, 'Rear delts', .15]],
+  Core: [['twist|side|chop|pallof|bicycle|carry|copenhagen|heel tap|spiderman|golf|baseball|softball|cricket|boxing|martial|tennis|surf|paddl|lacrosse', 'Obliques', 1, 'Abs', .6], ['raise|knee|v up|l sit|jackknife|toe|flutter|scissor|leg lower|reverse crunch|climber|hanging|captain|soccer', 'Abs', 1, 'Hip flexors', .8, 'Obliques', .35], ['', 'Abs', 1, 'Obliques', .45]],
+  'Upper back': [['pull ?down|pull ?over|pull up|chin up|muscle up|lat|swim|climb|front lever', 'Lats', 1, 'Mid back', .5, 'Rear delts', .25], ['face pull|rear|reverse fly|pull apart|shrug|scap', 'Mid back', 1, 'Lats', .2], ['', 'Mid back', 1, 'Lats', .85, 'Rear delts', .45]],
+  Glutes: [['abduct|clam|hydrant|side|copenhagen', 'Side glutes', 1, 'Glutes', .4], ['one leg|single leg|split|lunge|curtsy|step|pistol|shrimp|skat|ski|run|hik', 'Glutes', 1, 'Side glutes', .65], ['', 'Glutes', 1, 'Side glutes', .3]],
+  Quads: [['adduct', 'Inner thighs', 1], ['sumo|plie|curtsy|skat|hockey|soccer|martial', 'Quads', 1, 'Inner thighs', .75], ['extension|wall sit|sissy|ride', 'Quads', 1, 'Hip flexors', .1], ['run|knee|climber|stair', 'Quads', 1, 'Hip flexors', .6, 'Inner thighs', .2], ['', 'Quads', 1, 'Inner thighs', .35]],
+  Calves: [['tibialis', 'Shins', 1], ['run|walk|hik|jump|basketball|soccer|tennis|dance|volleyball|football|squash|ultimate', 'Calves', 1, 'Shins', .4], ['', 'Calves', 1, 'Shins', .1]],
+};
+for (const g in SPLIT) SPLIT[g] = SPLIT[g].map(([p, ...m]) => [new RegExp('(^| )(' + p + ')'), m.reduce((o, x, i) => (i % 2 || (o[x] = m[i + 1]), o), {})]);
+const done = new Map();
+window.brain.split = (name, group) => {
+  const k = group + '|' + String(name).toLowerCase().trim();
+  if (!done.has(k)) { const t = tidy(k.slice(group.length + 1)); done.set(k, SPLIT[group] ? SPLIT[group].find(r => r[0].test(t))[1] : { [group]: 1 }); }
+  return done.get(k);
 };
 }

@@ -83,17 +83,58 @@ function heat(){const by={};items.forEach(w=>(by[w.date]??=[]).push(w));const a=
  const l=by[sel]||[];$('day').innerHTML=`<div class="row apart"><h3>${long(sel)}</h3><button data-add="${sel}">Add for this day</button></div>`+(l.length?'<div style="margin-top:12px">'+l.map(card).join('')+'</div>':'<p class="soft">Nothing logged.</p>')}
 function detail(w){return [dur(w.mins),w.dist&&`${n1(di(w.dist),2)} ${dun()} at ${pace(w.mins/di(w.dist))} /${dun()}`,`effort ${w.effort}/10`,'felt '+FEEL[w.feel].toLowerCase()].filter(Boolean).join(', ')}
 function card(w){return `<div class="w"><i style="background:${col(w)}"></i><div><h3>${w.act} <span class="soft" style="font-weight:400">${fmt(w.date,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}</span></h3><p>${detail(w)}</p>${w.ex.length?`<p>${w.ex.map(e=>`${esc(e.n)} ${e.s}×${e.r}${isHold(e.n)?' s':''}${e.w?(adds(e.n,w.act)?' with ':' at ')+n1(wt(e.w))+' '+wu()+(adds(e.n,w.act)?' added':''):load(e,w)?` at about ${n1(wt(load(e,w)),0)} ${wu()}`:''}`).join(' · ')}</p>${w.bw?`<p class="soft">Body weight ${n1(wt(w.bw))} ${wu()}</p>`:''}`:''}${w.note?`<p class="soft">${esc(w.note)}</p>`:''}</div>${demo?'':`<div class="act"><button class="link" data-edit="${esc(w.id)}">Edit</button><button class="link" data-del="${esc(w.id)}">Delete</button></div>`}</div>`}
-const SK='M100 50L109 54L110 67Q122 74 136 77Q153 82 155 102L159 140Q166 160 167 186L171 206Q173 222 166 223Q159 222 157 208L150 184Q142 160 140 140L136 122Q135 150 130 170Q136 190 139 210Q143 250 134 290Q140 322 130 352L126 384L136 399L113 402L114 384Q110 340 113 306Q111 266 103 228L100 224Z';
-const SH='M126 78Q151 78 154 102Q143 105 136 97Q133 86 126 78Z',AR='M139 105Q148 108 154 106L157 136Q149 143 143 136Z',FA='M144 144L158 142Q165 164 165 186L155 187Q146 164 144 144Z';
-const FR=[['Shoulders',SH],['Chest','M102 81Q118 75 128 83Q136 93 134 107Q122 121 102 113Z'],['Biceps',AR],['Forearms',FA],['Core','M102 118L118 120L118 162Q114 192 102 208ZM121 121L134 115Q132 150 128 168L121 178Z'],['Quads','M106 220Q124 214 135 204Q141 250 131 286L116 287Q113 252 106 220Z'],['Calves','M116 304L132 302Q137 330 127 354L118 354Z']];
-const BK=[['Traps','M102 62L109 68Q118 76 129 79L112 97L102 126Z'],['Shoulders',SH],['Upper back','M114 100L134 91Q138 120 131 143L112 154L104 130Z'],['Lower back','M102 136L110 158L129 150L128 175L102 183Z'],['Triceps',AR],['Forearms',FA],['Glutes','M102 187Q126 178 133 190Q141 214 126 224Q109 229 102 219Z'],['Hamstrings','M107 231Q126 232 138 220Q140 256 131 287L116 287Q113 258 107 231Z'],['Calves','M114 300L133 298Q139 326 127 354L118 354Q111 326 114 300Z']];
-const fig=(n,a,fill,t)=>{const h=`<path class="skin" d="${SK}"/>`+a.map(([m,d])=>`<path class="mus" d="${d}" fill="${fill(m)}"${t?` data-tip="${t(m)}"`:''}/>`).join('');return `<svg viewBox="24 4 152 ${t?426:400}" role="img" aria-label="${n} of body"><ellipse class="skin" cx="100" cy="32" rx="18" ry="23"/>${h}<g transform="translate(200 0) scale(-1 1)">${h}</g>${t?`<text x="100" y="424" text-anchor="middle" fill="var(--ink)" font-size="14">${n}</text>`:''}</svg>`};
-function muscles(){const last={};items.forEach(w=>{const a=ago(w.date);if(a>=0)w.mus.forEach(m=>last[m]=Math.min(last[m]??9999,a))});
- const str=m=>last[m]==null?0:Math.max(0,1-last[m]/14),fill=m=>`color-mix(in srgb,var(--accent) ${Math.round(str(m)*100)}%,var(--rest))`,tx=m=>last[m]==null?'Never':when(last[m]);
- $('body').innerHTML=fig('Front',FR,fill,m=>`${m}\n${tx(m)}`)+fig('Back',BK,fill,m=>`${m}\n${tx(m)}`);
- const o=[...MUS].sort((a,b)=>(last[b]??9999)-(last[a]??9999)),old=o.filter(m=>!str(m));
- $('mh').textContent=old.length==13?'Nothing trained in two weeks':old.length?(old.length>3?`${old.length} muscles need attention`:`${old.join(' and ')} could use some work`.replace(/ and (?=.* and )/,', ')):'Every muscle trained in two weeks';
- $('ml').innerHTML=o.map(m=>`<div class="mrow"><b>${m}</b><div class="track"><div style="width:${str(m)*100}%;background:${fill(m)}"></div></div><span>${tx(m)}</span></div>`).join('')}
+// The figure is one half, mirrored. Each entry is a muscle and the shapes that draw it.
+const SK='M100 48L110 48C110 60 112 64 122 67C139 70 150 77 153 92C156 104 157 112 159 124C164 138 168 152 170 170L173 196C178 206 179 218 175 227C171 232 165 227 164 217L160 198C153 184 148 166 146 148C143 136 141 126 139.5 117C139 130 134 142 130.5 154C129 164 133 176 137 190C142 214 143 244 136 276C133.5 290 135 300 137 312C139 332 134 352 127 378C127 386 133 393 136 400C132 406 115 406 112 400C113 388 114 380 113 370C107 346 106 326 110 306C109 290 104 250 101 212L100 212Z';
+const FR=[
+['Traps','M111 57C114 63 118 66 127 69L112 72C110 67 110 62 111 57Z'],
+['Front delts','M127 71C137 72 143 78 144 88C144 96 141 103 138 107C134 99 128 92 122 84C122 78 123 74 127 71Z'],
+['Side delts','M137 72C146 75 151 83 152 94C154 104 154 110 153 116C148 113 143 110 140 108C144 100 147 92 146 86C144 79 141 75 137 72Z'],
+['Upper chest','M101.5 76L120 75C122 84 128 94 134 101C124 96 112 91 101.5 90Z'],
+['Lower chest','M101.5 92C113 93 125 98 135 104C136 112 130 120 120 121C112 122 105 120 101.5 116Z'],
+['Biceps','M141 111C146 113 150 116 154 119C158 130 159 140 158 148C155 152 151 152 149 149C145 138 142 125 141 111Z'],
+['Forearms','M160 148C166 158 169 176 170 194L166 194.500C164 178 161 163 158 153Z','M149 153C152 155 154 155 156 154C159 166 162 180 164 195L161 195.500C154 182 150 168 149 153Z'],
+['Obliques','M119 124L134 113L133 121L119 132Z','M119 134L133 123L131 133L119 142Z','M119 144L130 135L128 146L119 152Z','M119 154L128 148C127 162 130 173 134 184C127 187 121 192 117 199C119 184 119 168 119 154Z'],
+['Abs','M101.5 119Q108 123 115 123Q117 130 116.5 138L101.5 137Z','M101.5 139L116.5 140L116.5 154L101.5 154Z','M101.5 156L116.5 156L116 172L101.5 172Z','M101.5 174L116 174C115 188 109 200 101.5 209Z'],
+['Hip flexors','M117 202C122 196 129 190 135 187C137 194 138 200 138 206C131 204 124 204 117 208Z'],
+['Quads','M119 210C125 207 130 212 131 222C133 244 130 266 124 282C118 272 115 246 117 222Z','M133 208L139 208C142 236 140 262 134 286C131 290 128 290 126 284C132 264 135 238 133 208Z','M115.5 240C116 258 118 272 122 285C122 295 115 297 112 288C110 274 111 256 115.5 240Z'],
+['Inner thighs','M102.5 213C109 210 113 208 116 206C114 222 113 234 112 246C110 254 109 262 108 268C105 250 103 232 102.5 213Z'],
+['Shins','M122 312C126 310 130 312 130.5 320C130 340 126 358 121 374C118 356 118 332 122 312Z'],
+['Calves','M133 312C138 328 135 346 128 364C131 346 132 328 133 312Z','M113 310C117 318 117.5 336 117.5 356C110 342 108 324 113 310Z']];
+const BK=[
+['Traps','M101.5 52L109 52C110 62 114 66 128 70L137 73C126 78 116 82 110 90L101.5 96Z'],
+['Mid back','M101.5 98L111 92C117 96 120 102 121 110C118 122 110 134 101.5 148Z','M114 88C120 84 126 82 130 82C132 88 133 92 134 95C132 101 129 105 124 108C122 100 119 94 114 88Z'],
+['Rear delts','M131 79C138 73 147 77 150 88C151 94 151 99 149 102C143 102 138 98 135 92C134 87 133 83 131 79Z'],
+['Side delts','M147 76C153 83 156 98 155 114C153 111 151 107 150.5 103C153 94 151 84 147 76Z'],
+['Lats','M124 111C130 107 134 101 136 97C138 104 139 110 139 116C137 132 132 146 129 156C122 158 114 164 110 170C107 160 108 148 112 138C118 128 122 120 124 111Z'],
+['Lower back','M101.5 152C104 149 106 146 108 144C105 156 107 166 110 174L116 186C111 184 106 183 101.5 183Z'],
+['Obliques','M129.5 158C129 168 132 177 135 185C128 183 120 180 112.5 173C116 166 122 161 129.5 158Z'],
+['Side glutes','M118 187C124 183 131 186 136 190C139 197 140 204 140 211C132 205 124 198 118 187Z'],
+['Glutes','M101.5 186C108 185 113 187 116 189C121 200 130 206 139 213C139 224 130 232 120 231C110 231 103 226 101.5 218Z'],
+['Triceps','M139.5 112C141 105 145 104 147 107C150 122 152 134 151 147C147 142 142 128 139.5 112Z','M149 107C153 112 157 124 160 138C161 144 158 149 155 151C154 136 152 122 149 107Z'],
+['Forearms','M149 152C152 154 154 155 156 155C159 168 162 182 163.5 195L161 196C154 183 150 168 149 152Z','M158.5 152C165 160 169 178 170 195L166 195C164 180 161 166 158.5 152Z'],
+['Hamstrings','M124.5 234C131 233 136 230 140 224C142 246 140 266 135 288C132 292 129 288 128 282C127 266 125 250 124.5 234Z','M110 232L122.5 234C122.5 252 124 268 126 282C123 290 117 292 114 288C111 270 109 250 110 232Z'],
+['Inner thighs','M102.5 225L108 231C108 246 109 258 111 272C106 258 103 242 102.5 225Z'],
+['Calves','M112 302C117 296 121 298 122.5 304C123 322 122 336 118 348C111 340 107 322 112 302Z','M124.5 303C128 296 134 299 136 308C138 324 135 338 129 346C125 336 124 320 124.5 303Z','M118.5 350C121 342 122 338 123.5 334C125 340 127 346 128 350C126 362 123 370 121.5 379C117 370 116 360 118.5 350Z']];
+const PART={'Upper chest':'Chest','Lower chest':'Chest','Front delts':'Shoulders','Side delts':'Shoulders','Rear delts':'Shoulders',Abs:'Core',Obliques:'Core','Hip flexors':'Core','Mid back':'Upper back',Lats:'Upper back','Side glutes':'Glutes','Inner thighs':'Quads',Shins:'Calves'},PARTS=[...new Set([...FR,...BK].map(x=>x[0]))];
+const fig=(n,a,fill,t)=>{const h=`<path class="skin" d="${SK}"/>`+a.map(([m,...d])=>`<path class="mus" d="${d.join('')}" style="${fill(m)}"${t?` data-tip="${esc(t(m))}"`:''}/>`).join('');return `<svg viewBox="20 4 160 ${t?428:404}" role="img" aria-label="${n} of body"><path class="skin" d="M100 6C111 6 117 14 117 26L119 30Q119 36 116 37C114 48 107 54 100 54C93 54 86 48 84 37Q81 36 81 30L83 26C83 14 89 6 100 6Z"/>${h}<g transform="translate(200 0) scale(-1 1)">${h}</g>${t?`<text x="100" y="426" text-anchor="middle" font-size="14">${n}</text>`:''}</svg>`};
+// How hard each workout hit each muscle, counted in hard sets. Later muscles in an exercise's list work less.
+const POS=[1,.7,.5,.35],pos=i=>POS[i]??.3,hardness=x=>Math.pow(x/7,1.3),est=(e,w)=>load(e,w)*(1+Math.min(e.r,30)/30);
+function strainOf(w,top){const out={},seen=new Set(),E=hardness(w.effort),add=(name,g,v)=>{if(!w.mus.includes(g))return;seen.add(g);for(const[p,k]of Object.entries(brain.split(name,g))){const o=out[p]??={v:0,by:{}};o.v+=v*k;o.by[name]=(o.by[name]||0)+v*k}};
+ for(const e of w.ex){const k=know(e.n);if(!k)continue;const x=est(e,w),h=k.hold?Math.min(1.2,e.r/45):x&&top[e.n]?Math.max(.3,Math.pow(x/top[e.n],1.5)):.8;k.m.forEach((g,i)=>add(e.n,g,Math.min(e.s,12)*h*E*(k.own?.8:pos(i))))}
+ const[kd,am]=ACT[w.act],t=Math.min(w.mins,150);if(kd!='strength')am.forEach((g,i)=>add(w.act,g,t/12*E*pos(i)*(kd=='mobility'?.4:1)));
+ w.mus.filter(g=>!seen.has(g)).forEach(g=>add(w.act,g,Math.min(4,t/15)*E*(kd=='mobility'?.4:1)));return out}
+// Strain fades evenly to nothing over seven days, and workouts in that week stack up.
+const FADE=7,glow=x=>1-Math.exp(-x/3.5);
+function strain(){const top={},r=Object.fromEntries(PARTS.map(p=>[p,{s:0,by:{},ago:null}]));items.forEach(w=>w.ex.forEach(e=>top[e.n]=Math.max(top[e.n]||0,est(e,w))));
+ for(const w of items){const a=ago(w.date);if(a<0||a>=FADE)continue;const f=1-a/FADE;for(const[p,o]of Object.entries(strainOf(w,top))){const q=r[p];q.s=1-(1-q.s)*(1-glow(o.v)*f);q.ago=Math.min(q.ago??99,a);for(const n in o.by)q.by[n]=(q.by[n]||0)+o.by[n]*f}}
+ return r}
+function muscles(){const S=strain(),lit=p=>S[p].s>=.04,lev=s=>s<.3?'Light':s<.55?'Medium':s<.8?'High':'Very high',
+ say=p=>lit(p)?`${lev(S[p].s)}, ${when(S[p].ago).toLowerCase()}`:'Rested',why=p=>Object.entries(S[p].by).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join(', '),
+ fill=p=>{const s=lit(p)?S[p].s:0;return `fill:${s<.55?`color-mix(in oklab,var(--hot) ${Math.round(s/.55*100)}%,var(--off))`:`color-mix(in oklab,var(--glow) ${Math.round((s-.55)/.45*100)}%,var(--hot))`}${s>.55?`;filter:drop-shadow(0 0 ${r2((s-.55)*13)}px var(--glow))`:''}`},tip=p=>`${p}\n${say(p)}${lit(p)?'\n'+why(p):''}`;
+ $('figs').innerHTML=fig('Front',FR,fill,tip)+fig('Back',BK,fill,tip);
+ const on=PARTS.filter(lit).sort((a,b)=>S[b].s-S[a].s),off=PARTS.filter(p=>!lit(p)),row=p=>`<div class="mrow"><b>${p}</b><div class="track"><div style="width:${S[p].s*100}%;background:var(--accent)"></div></div><span>${say(p)}</span></div>`;
+ $('mh').textContent=!on.length?'Every muscle is rested':on.length==1?`${on[0]} worked most`:`${on[0]} and ${on[1].toLowerCase()} worked most`;
+ const more=$('ml').querySelector('details')?.open;$('ml').innerHTML=on.slice(0,8).map(row).join('')+(on.length>8?`<details${more?' open':''}><summary>${pl(on.length-8,'more muscle')}</summary>${on.slice(8).map(row).join('')}</details>`:'')+(off.length?`<p class="soft" style="margin-top:12px"><b>${on.length?'Rested and ready':'Ready to train'}:</b> ${off.map((p,i)=>i?p.toLowerCase():p).join(', ')}.</p>`:'')}
 function weeks(){const M=mon(new Date()),a=[...Array(12)].map((_,i)=>{const s=add(M,(i-11)*7),l=items.filter(w=>w.date>=iso(s)&&w.date<=iso(add(s,6)));return{s,l,m:sum(l,w=>w.mins)}}),mx=Math.max(60,...a.map(x=>x.m));
  $('wt').textContent=`You hit your goal of ${cfg.goal} in ${a.filter(x=>x.l.length>=cfg.goal).length} of the last 12 weeks.`;
  $('weeks').innerHTML=a.map((x,i)=>{const seg=Object.keys(KIND).map(k=>[k,sum(x.l.filter(w=>kind(w)==k),w=>w.mins)]).filter(z=>z[1]);const best=x.m==mx&&x.m;return `<div class="wk" tabindex="0" data-tip="${esc('Week of '+fmt(iso(x.s))+'\n'+dur(x.m)+' in '+pl(x.l.length,'workout')+seg.map(z=>'\n'+KIND[z[0]]+': '+dur(z[1])).join(''))}">${(best||i==11)&&x.m?`<b>${n1(x.m/60)} h</b>`:''}${seg.map(([k,m])=>`<div style="height:${m/mx*86}%;background:var(--${k})"></div>`).join('')}</div>`}).join('');
@@ -142,7 +183,7 @@ function recap(){const past=items.filter(w=>w.date<=today()),now=mk(new Date());
  let B=null;l.forEach(w=>w.ex.forEach(e=>{if(e.w&&(!B||e.w>B.w))B={...e,d:w.date}}));
  if(B)card('#c9202f',0,'Biggest lift',n1(wt(B.w))+' '+wu(),`${esc(B.n)}, ${pl(B.r,'rep')} on ${fmt(B.d)}`,`<svg viewBox="0 0 240 130"><rect y="60" width="240" height="9" rx="3" fill="#fff" opacity=".7"/>${[[52,60],[36,48],[20,34]].map(([x,h])=>`<rect x="${x}" y="${64-h}" width="13" height="${h*2}" rx="4" fill="#fff"/><rect x="${227-x}" y="${64-h}" width="13" height="${h*2}" rx="4" fill="#fff"/>`).join('')}</svg>`);
  const mc={};l.forEach(w=>w.mus.forEach(m=>mc[m]=(mc[m]||0)+1));const top=Object.entries(mc).sort((a,b)=>b[1]-a[1])[0];
- if(top){const f=m=>m==top[0]?'var(--hot)':'#c79a2a',a=FR.some(x=>x[0]==top[0])?FR:BK;card('#f5bd2e',1,'Most-trained muscle',top[0],`worked in ${pl(top[1],'workout')}`,fig(a==FR?'Front':'Back',a,f),1)}
+ if(top){const f=m=>`fill:${(PART[m]||m)==top[0]?'var(--hot)':'#c79a2a'}`,has=a=>a.filter(x=>(PART[x[0]]||x[0])==top[0]).length,a=has(FR)>=has(BK)?FR:BK;card('#f5bd2e',1,'Most-trained muscle',top[0],`worked in ${pl(top[1],'workout')}`,fig(a==FR?'Front':'Back',a,f),1)}
  const wk={};l.forEach(w=>{const k=iso(mon(pd(w.date)));(wk[k]??=[]).push(w)});const bw=Object.entries(wk).sort((a,b)=>sum(b[1],w=>w.mins)-sum(a[1],w=>w.mins))[0],dm=[...Array(7)].map((_,i)=>sum(bw[1].filter(w=>w.date==iso(add(pd(bw[0]),i))),w=>w.mins)),dx=Math.max(...dm);
  card('#16755a',0,'Best week',dur(sum(bw[1],w=>w.mins)),`${pl(bw[1].length,'workout')}, week of ${fmt(bw[0])}`,dm.map((v,i)=>`<div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center"><div style="height:${v/dx*78}%;background:#fff;border-radius:4px 4px 0 0"></div><span>${add(pd(bw[0]),i).toLocaleDateString(undefined,{weekday:'narrow'})}</span></div>`).join(''));
  const fs=FEEL.map((_,i)=>l.filter(w=>w.feel==i).length),fb=fs.lastIndexOf(Math.max(...fs)),pbs=new Set();for(const n of names()){const b=ls=>Math.max(0,...ls.flatMap(w=>w.ex.filter(e=>e.n==n).map(e=>e.w))),o=b(past.filter(w=>w.date<rm));if(o&&b(l)>o)pbs.add(n)}
