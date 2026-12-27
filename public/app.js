@@ -62,7 +62,7 @@ const share=(n,act)=>{const k=know(n);return k&&!k.hold&&(act==BW||!k.opt)?k.b:0
 function auto(act,ex){const m=ex.flatMap(e=>e.n.trim()&&know(e.n)?.m||[]);return [...new Set([...(act==BW&&m.length?[]:(ACT[act]||[,[]])[1]),...m])]}
 const key=o=>Object.entries(o).map(([k,v])=>`<span><i class="sw" style="background:var(--${k})"></i>${v}</span>`).join('');
 $('key').innerHTML=$('wkey').innerHTML=key(KIND);
-$('hk').innerHTML='<span>Minutes a day</span>'+[['mute','None'],['h1','Under 30'],['h2','30–59'],['h3','60–89'],['h4','90+']].map(([k,v])=>`<span><i class="sw" style="background:var(--${k})"></i>${v}</span>`).join('');
+$('hk').innerHTML='<span>Minutes a day</span>'+[['h0','None'],['h1','Under 30'],['h2','30–59'],['h3','60–89'],['h4','90+']].map(([k,v])=>`<span><i class="sw" style="background:var(--${k})"></i>${v}</span>`).join('');
 // drawing
 function hero(){const m=iso(mon(new Date())),wk=items.filter(w=>w.date>=m&&w.date<=today()).reverse(),n=wk.length,g=cfg.goal;
  $('goal').textContent=g;$('less').disabled=g<2||demo||!setOk;$('more').disabled=g>13||demo||!setOk;
@@ -81,7 +81,7 @@ function hero(){const m=iso(mon(new Date())),wk=items.filter(w=>w.date>=m&&w.dat
 function heat(){const by={};items.forEach(w=>(by[w.date]??=[]).push(w));const a=new Date(year,0,1),st=mon(a),T=today(),W=$('hs').clientWidth,c=Math.max(13,Math.min(20,(W-34)/54-3)),p=c+3;let s='',n=0,days=0,lm=-1,cols=0;
  for(let d=a;d.getFullYear()==year;d=add(d,1)){const q=Math.round((d-st)/864e5),x=34+Math.floor(q/7)*p,y=22+q%7*p,i=iso(d),l=by[i]||[],m=sum(l,w=>w.mins);cols=x;n+=l.length;days+=l.length>0;
  if(d.getMonth()!=lm){lm=d.getMonth();s+=`<text x="${x}" y="13">${d.toLocaleDateString(undefined,{month:'short'})}</text>`}
- const f=!l.length?'mute':m<30?'h1':m<60?'h2':m<90?'h3':'h4';
+ const f=!l.length?'h0':m<30?'h1':m<60?'h2':m<90?'h3':'h4';
  s+=i>T?`<rect x="${x}" y="${y}" width="${c}" height="${c}" rx="3" fill="var(--mute)" opacity=".4"/>`:`<rect data-d="${i}" data-tip="${esc(long(i)+'\n'+(l.length?l.map(w=>w.act).join(', ')+', '+dur(m):'No workout'))}" x="${x}" y="${y}" width="${c}" height="${c}" rx="3" fill="var(--${f})"${i==sel?' stroke="var(--ink)" stroke-width="2.5"':''}/>`}
  [['Mon',0],['Wed',2],['Fri',4]].forEach(([t,r])=>s+=`<text x="0" y="${22+r*p+c*.8}">${t}</text>`);
  const h=$('heat');h.setAttribute('width',cols+p+2);h.setAttribute('height',24+7*p);h.innerHTML=s;$('yy').textContent=year;$('yf').disabled=year>=new Date().getFullYear();
@@ -136,7 +136,7 @@ function strain(){const top={},r=Object.fromEntries(PARTS.map(p=>[p,{s:0,by:{},a
  return r}
 function muscles(){const S=strain(),lit=p=>S[p].s>=.04,lev=s=>s<.3?'Light':s<.55?'Medium':s<.8?'High':'Very high',
  say=p=>lit(p)?`${lev(S[p].s)}, ${when(S[p].ago).toLowerCase()}`:'Rested',why=p=>Object.entries(S[p].by).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]).join(', '),
- fill=p=>{const s=lit(p)?S[p].s:0;return `fill:${s<.55?`color-mix(in oklab,var(--hot) ${Math.round(s/.55*100)}%,var(--off))`:`color-mix(in oklab,var(--glow) ${Math.round((s-.55)/.45*100)}%,var(--hot))`}${s>.55?`;filter:drop-shadow(0 0 ${r2((s-.55)*13)}px var(--glow))`:''}`},tip=p=>`${p}\n${say(p)}${lit(p)?'\n'+why(p):''}`;
+ fill=p=>{const s=lit(p)?S[p].s:0;return `fill:${s<.55?`color-mix(in oklab,var(--hot) ${Math.round(s/.55*100)}%,var(--off))`:`color-mix(in oklab,var(--most) ${Math.round((s-.55)/.45*100)}%,var(--hot))`}`},tip=p=>`${p}\n${say(p)}${lit(p)?'\n'+why(p):''}`;
  $('figs').innerHTML=fig('Front',FR,fill,tip)+fig('Back',BK,fill,tip);
  const on=PARTS.filter(lit).sort((a,b)=>S[b].s-S[a].s),off=PARTS.filter(p=>!lit(p)),row=p=>`<div class="mrow"><b>${p}</b><div class="track"><div style="width:${S[p].s*100}%;background:var(--accent)"></div></div><span>${say(p)}</span></div>`;
  $('mh').textContent=!on.length?'Every muscle is rested':on.length==1?`${on[0]} worked most`:`${on[0]} and ${on[1].toLowerCase()} worked most`;
@@ -210,8 +210,8 @@ function recap(){const past=items.filter(w=>w.date<=today()),now=mk(new Date());
  const wk={};l.forEach(w=>{const k=iso(mon(pd(w.date)));(wk[k]??=[]).push(w)});const bw=Object.entries(wk).sort((a,b)=>sum(b[1],w=>w.mins)-sum(a[1],w=>w.mins))[0],dm=[...Array(7)].map((_,i)=>sum(bw[1].filter(w=>w.date==iso(add(pd(bw[0]),i))),w=>w.mins)),dx=Math.max(...dm);
  card('#16755a',0,'Best week',dur(sum(bw[1],w=>w.mins)),`${pl(bw[1].length,'workout')}, week of ${fmt(bw[0])}`,dm.map((v,i)=>`<div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center"><div style="height:${v/dx*78}%;background:#fff;border-radius:4px 4px 0 0"></div><span>${add(pd(bw[0]),i).toLocaleDateString(undefined,{weekday:'narrow'})}</span></div>`).join(''));
  const fs=FEEL.map((_,i)=>l.filter(w=>w.feel==i).length),fb=fs.lastIndexOf(Math.max(...fs)),pbs=new Set();for(const n of names()){const b=ls=>Math.max(0,...ls.flatMap(w=>w.ex.filter(e=>e.n==n).map(e=>e.w))),o=b(past.filter(w=>w.date<rm));if(o&&b(l)>o)pbs.add(n)}
- {const c2={};l.forEach(w=>{const k=sports.main(w.act);if(k&&w.x[k]>0)(c2[w.act]??=[]).push(w)});const z=Object.entries(c2).sort((a,b)=>b[1].length-a[1].length)[0];if(z){const M=sports.metrics(z[0],SF).find(m=>m.id==sports.main(z[0])),v=z[1].map(M.get),tot=sum(v,x=>x),mx2=Math.max(...v);card('#7b3fa0',0,`Your ${low(z[0])}`,M.fmt(tot),`${M.l.toLowerCase()} in ${pl(z[1].length,'session')}, best ${M.fmt(mx2)}`,[...v].reverse().slice(-14).map(x=>`<div style="flex:0 1 22px;height:${Math.max(6,x/mx2*100)}%;border-radius:4px;background:#fff;opacity:${x==mx2?1:.55}"></div>`).join(''),1)}}
- card('var(--night)',0,'Mostly you felt',FEEL[fb],pbs.size?`and beat your best on ${pl(pbs.size,'lift')}`:`in ${fs[fb]} of ${pl(l.length,'workout')}`,fs.map((v,i)=>`<div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:14px"><div style="height:${v/Math.max(...fs)*78}%;background:${i==fb?'var(--glow)':'var(--dim)'};border-radius:4px 4px 0 0"></div><span>${FEEL[i]}</span></div>`).join(''))}
+ {const c2={};l.forEach(w=>{const k=sports.main(w.act);if(k&&w.x[k]>0)(c2[w.act]??=[]).push(w)});const z=Object.entries(c2).sort((a,b)=>b[1].length-a[1].length)[0];if(z){const M=sports.metrics(z[0],SF).find(m=>m.id==sports.main(z[0])),v=z[1].map(M.get),tot=sum(v,x=>x),mx2=Math.max(...v);card('#dfc6f0',1,`Your ${low(z[0])}`,M.fmt(tot),`${M.l.toLowerCase()} in ${pl(z[1].length,'session')}, best ${M.fmt(mx2)}`,[...v].reverse().slice(-14).map(x=>`<div style="flex:0 1 22px;height:${Math.max(6,x/mx2*100)}%;border-radius:4px;background:color-mix(in oklab,#451763 ${Math.round(25+75*x/mx2)}%,#dfc6f0)"></div>`).join(''),1)}}
+ card('var(--card)',1,'Mostly you felt',FEEL[fb],pbs.size?`and beat your best on ${pl(pbs.size,'lift')}`:`in ${fs[fb]} of ${pl(l.length,'workout')}`,fs.map((v,i)=>`<div style="flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:14px"><div style="height:${v/Math.max(...fs)*78}%;background:${i==fb?'var(--night)':'color-mix(in oklab,var(--night) 28%,var(--card))'};border-radius:4px 4px 0 0"></div><span>${FEEL[i]}</span></div>`).join(''))}
  $('rc').innerHTML=c.join('');$('rc').hidden=!c.length}
 // goals
 const best=(k,n,a=items)=>k=='lift'?Math.max(0,...a.flatMap(w=>w.ex.filter(e=>e.n==n).map(e=>e.w))):k=='dist'?Math.max(0,...a.filter(w=>w.act==n).map(w=>w.dist)):0;
