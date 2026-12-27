@@ -89,6 +89,8 @@ i.sw{width:13px;height:13px;border-radius:3px;flex:none;display:inline-block}
 @media(max-width:560px){.w{grid-template-columns:10px minmax(0,1fr)}.w .act{grid-column:2;margin-left:-8px}}
 table{border-collapse:collapse;width:100%;font-size:15px}td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:10px 0;font-weight:600}
 /* form */
+.xg{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:14px 12px;align-items:end}.xg .wide{grid-column:1/-1}.xl{display:block;font-weight:600;font-size:15px;line-height:1.3;margin-bottom:4px}.xl .soft{font-weight:400}.pr{display:flex;align-items:center;gap:6px}.pr i{flex:none;font-style:normal;color:var(--soft);font-size:14px}.pr input::placeholder{font-size:14px;color:var(--soft)}
+#sa{margin-top:16px}.ct{opacity:.7;font-weight:400;display:inline!important;min-height:0!important;padding:0!important;border:0!important}#sbody table{min-width:440px}.pr input{flex:1 1 0;width:0}@media(max-width:560px){#st{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}#st .big{font-size:30px}}
 .ex .hint{grid-column:1/-1;font-size:14px;color:var(--soft);line-height:1.35;overflow-wrap:anywhere}.ex .hint button{min-height:32px;padding:4px;font-size:14px;color:var(--ink)}#kf{padding:20px;display:grid;gap:18px}#kf label,#kf legend{font-weight:600;font-size:15px}#kh{overflow-wrap:anywhere}
 .uf{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:15px}
 .seg{display:inline-flex;border:1.5px solid var(--steel);border-radius:6px;overflow:hidden}.seg button{border:0;border-radius:0;min-height:36px;min-width:44px;padding:4px 10px;font-size:15px}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline-offset:-3px}
@@ -137,7 +139,7 @@ section{scroll-margin-top:8px}
 <div id="floor"><div class="in row apart" style="padding:0 max(5vw,16px);max-width:calc(1240px + 10vw)"><div class="key" id="key"></div>
 <div class="row"><span>Weekly goal</span><button class="step" id="less" aria-label="Lower goal">−</button><b id="goal">4</b><button class="step" id="more" aria-label="Raise goal">+</button></div></div></div>
 <div id="note" class="row apart" role="status" hidden><span></span><button hidden>Start my own log</button></div>
-<nav id="nav" class="full" aria-label="Sections"><div class="in scroll"><a href="#recap">Recap</a><a href="#year">Calendar</a><a href="#templates">Templates</a><a href="#goals">Goals</a><a href="#muscles">Muscles</a><a href="#progress">Progress</a><a href="#patterns">Patterns</a><a href="#milestones">Badges</a><a href="#weight">Weight</a><a href="#history">History</a></div></nav>
+<nav id="nav" class="full" aria-label="Sections"><div class="in scroll"><a href="#recap">Recap</a><a href="#year">Calendar</a><a href="#templates">Templates</a><a href="#goals">Goals</a><a href="#muscles">Muscles</a><a href="#sports" id="nsp">Sports</a><a href="#progress">Progress</a><a href="#patterns">Patterns</a><a href="#milestones">Badges</a><a href="#weight">Weight</a><a href="#history">History</a></div></nav>
 <main>
 <section class="band full" id="recap"><div class="in"><div class="row apart"><h2 id="rh"></h2><div class="row"><button id="rb" aria-label="Previous month">←</button><button id="rf" aria-label="Next month">→</button></div></div><p class="soft" id="rs"></p><div id="rc" tabindex="0" role="region" aria-label="Monthly recap cards"></div></div></section>
 <section class="band" id="year"><div class="in"><div class="row apart"><h2 id="yh">Your year</h2><div class="row"><button id="yb" aria-label="Previous year">←</button><b id="yy"></b><button id="yf" aria-label="Next year">→</button></div></div>
@@ -145,6 +147,10 @@ section{scroll-margin-top:8px}
 <section class="band" id="templates"><div class="in"><div class="row apart"><h2>Templates</h2><button id="tnew">New template</button></div><p class="soft" style="margin-top:8px">Pick one and your exercises are filled in with the weights you used last time.</p><div id="tl"></div><button class="link" id="tback" hidden>Bring back Push, Pull and Leg day</button></div></section>
 <section class="band" id="goals"><div class="in"><div class="row apart"><h2 id="gh">Goals</h2><button id="gadd">Add a goal</button></div><div id="gl" style="margin-top:16px"></div></div></section>
 <section class="band full" id="muscles"><div class="in two"><div id="body"><div id="figs"></div><p class="mkey"><span>Rested</span><i></i><span>Worked hard</span></p></div><div><h2 id="mh"></h2><p class="soft" style="margin:8px 0 14px">The harder you work a muscle, the brighter it glows. It fades over a week. Tap one to see what worked it.</p><div id="ml"></div></div></div></section>
+<section class="band full" id="sports"><div class="in"><h2>Your sports</h2><div class="chips" id="sa" role="radiogroup" aria-label="Sport"></div>
+<div class="pick" style="max-width:560px"><select id="sr" aria-label="Time span"><option value="0">All time</option><option value="365">Last 12 months</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option></select><select id="sk" aria-label="Kind of session"></select></div><p id="sn" role="status"></p>
+<div id="sbody"><div class="pb" id="st"></div><div class="two" style="margin-top:28px"><div><select id="sm" aria-label="Stat to chart"></select><p id="sp" style="margin-top:12px"></p><svg class="chart" id="sline"></svg><div id="smix" style="margin-top:20px"></div></div><div><h3 style="font-size:20px;margin-bottom:12px">What stands out</h3><div id="si"></div></div></div>
+<details><summary>Every stat</summary><div id="stab" class="scroll"></div></details></div></div></section>
 <section class="band full" id="progress"><div class="in two"><div><h2>Progress</h2><div class="pick"><select id="pick" aria-label="Exercise or activity"></select><select id="met" aria-label="Measure"></select></div><p id="pt" style="margin-top:14px"></p><svg class="chart" id="line"></svg><details><summary>Show as a table</summary><div id="ptab"></div></details></div>
 <div><h2>Time per week</h2><p class="soft" id="wt" style="margin-top:8px"></p><div class="key" id="wkey" style="margin-top:12px"></div><div id="weeks"></div><div id="wkl"></div></div></div></section>
 <section class="band full" id="patterns"><div class="in"><h2>Patterns</h2><p class="soft" id="pn" style="margin:8px 0 16px"></p><div class="two" id="pp" style="row-gap:0"></div></div></section>
@@ -160,11 +166,15 @@ section{scroll-margin-top:8px}
 <div class="row apart"><h2 id="ft">Log a workout</h2><button type="button" id="x">Cancel</button></div>
 <fieldset><legend>Start from a template</legend><div class="chips" id="tpls"></div></fieldset>
 <fieldset><legend>What did you do?</legend><div class="chips" id="acts"></div></fieldset>
+<fieldset id="xt"><legend>What kind of session?</legend><div class="chips" id="xtc"></div></fieldset>
 <button type="button" id="same" hidden></button>
 <div class="two" style="gap:18px"><label>Day<input type="date" id="date"></label><label>Minutes<input type="number" id="mins" inputmode="numeric" min="1" max="1440"></label></div>
 <div class="chips" id="quick" aria-label="Quick durations"></div>
 <fieldset><legend>Time of day (optional)</legend><div class="chips" id="tods"></div></fieldset>
 <div id="dw"><div class="uf"><label for="dist">Distance</label><span class="seg" id="u-dist" data-t="di" role="group" aria-label="Distance unit"></span></div><input type="number" id="dist" inputmode="decimal" min="0" step="any"></div>
+<p class="soft" id="xm">Pick a kind of session to get the right boxes, such as points and scores for a game.</p>
+<fieldset id="xs"><legend class="vh">Details</legend><div class="uf"><span>Details <span class="soft" style="font-weight:400">(fill in any you know)</span></span><span class="seg" id="u-x" data-t="sys" role="group" aria-label="Units for these details"></span></div><div id="xg" class="xg"></div></fieldset>
+<details id="xwd"><summary>Heart rate and calories (optional)</summary><div id="xw" class="xg"></div></details><datalist id="places"></datalist>
 <div id="bwf"><div class="uf"><label for="bwv">Your body weight</label><span class="seg" id="u-bw" data-t="wt" role="group" aria-label="Body weight unit"></span></div><input type="number" id="bwv" inputmode="decimal" min="0" step="any"><p class="soft" style="margin-top:5px;font-size:15px">Used to work out how much each exercise trains. Change it and it’s saved to your weigh-ins too.</p></div>
 <fieldset><legend class="vh">Exercises</legend><div class="uf"><span aria-hidden="true">Exercises</span><span class="seg" id="u-ex" data-t="wt" role="group" aria-label="Weight unit"></span></div><div id="exs"></div><button type="button" id="addex">Add exercise</button></fieldset><datalist id="names"></datalist>
 <label>Effort: <output id="eo"></output><input type="range" id="effort" min="1" max="10"></label>
@@ -175,7 +185,7 @@ section{scroll-margin-top:8px}
 <div class="save"><p id="err" role="alert"></p><button class="go" id="sv" style="width:100%">Save workout</button></div></form></dialog>
 <dialog id="tdlg" aria-labelledby="th"><form id="tf" novalidate><div class="row apart"><h2 id="th">New template</h2><button type="button" id="tx">Cancel</button></div>
 <label>Name<input id="tname" maxlength="40" autocomplete="off" placeholder="Such as Upper body"></label>
-<div class="two" style="gap:18px"><label>Activity<select id="ta"></select></label><label>Usual minutes (optional)<input type="number" id="tmin" inputmode="numeric" min="1" max="1440"></label></div>
+<div class="two" style="gap:18px"><label>Activity<select id="ta"></select></label><label id="tkl">Kind of session<select id="tk"></select></label><label>Usual minutes (optional)<input type="number" id="tmin" inputmode="numeric" min="1" max="1440"></label></div>
 <fieldset><legend>Exercises</legend><p class="soft" id="tnote" style="margin-bottom:8px"></p><div id="texs"></div><button type="button" id="tadd">Add exercise</button></fieldset>
 <p class="errp" id="terr" role="alert"></p><button class="go" id="tsave">Save template</button><button type="button" class="link" id="tdel">Delete template</button></form></dialog>
 <dialog id="kdlg" aria-labelledby="kh"><form id="kf" novalidate><div class="row apart"><h2 id="kh"></h2><button type="button" id="kx">Cancel</button></div>
@@ -189,4 +199,5 @@ section{scroll-margin-top:8px}
 <div id="tip" hidden></div><div id="toast" role="status" hidden></div>
 <script src="/store.js"></script>
 <script src="/brain.js"></script>
+<script src="/sports.js"></script>
 <script src="/app.js"></script></body></html>
