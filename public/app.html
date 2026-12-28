@@ -16,14 +16,13 @@
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#0f1626);--ink:light-dark(#111b33,#edf2fd);--soft:light-dark(#52607e,#a9b7d6);--line:light-dark(#dbe3f1,#2a3755);--mute:light-dark(#e9eff9,#1d2842);
---wall:light-dark(#bcd5ff,#17326e);--floor:light-dark(#111b33,#080d19);--steel:light-dark(#7a869f,#9aa7c2);--accent:light-dark(#1f5fd6,#5b95f5);--skin:light-dark(#cdd7e8,#34425f);--rest:light-dark(#b3bfd3,#4e5e80);--deep:#111b33;--pale:#edf2fd;--card:#bcd5ff;--night:#10234d;--hot:#1f5fd6;
+--wall:light-dark(#bcd5ff,#17326e);--floor:light-dark(#111b33,#080d19);--steel:light-dark(#7a869f,#9aa7c2);--accent:light-dark(#1f5fd6,#5b95f5);--skin:light-dark(#cdd7e8,#34425f);--rest:light-dark(#b3bfd3,#4e5e80);--deep:#111b33;--pale:#edf2fd;--card:#bcd5ff;--night:#10234d;--glow:#9cc2ff;--dim:#4a639c;--hot:#1f5fd6;
 --strength:light-dark(#d92b3a,#e5484d);--cardio:light-dark(#1f5fd6,#4a86ee);--sport:light-dark(#e0a100,#c98f00);--mobility:light-dark(#16875a,#2a9a68);
-/* Shades run from lightest (none) to darkest (most), in both light and dark mode. */
---h0:light-dark(#e9eff9,#dce6f8);--h1:light-dark(#bcd5ff,#a9c7fb);--h2:light-dark(#7aa9f7,#6f9ff0);--h3:light-dark(#1f5fd6,#3a70d8);--h4:light-dark(#0d3180,#1c479f)}
+--h1:light-dark(#bcd5ff,#234178);--h2:light-dark(#7aa9f7,#3565bd);--h3:light-dark(#1f5fd6,#5b95f5);--h4:light-dark(#0d3180,#b9d3ff)}
 :root[data-color=pink]{--bg:light-dark(#fff,#1b1215);--ink:light-dark(#1f1115,#fbeef1);--soft:light-dark(#6a5359,#c3a8af);--line:light-dark(#e8dbde,#432f35);--mute:light-dark(#f1e7e9,#33242a);
 --wall:light-dark(#ffb8c6,#4a1a29);--floor:light-dark(#1f1115,#0e080a);--steel:light-dark(#8d8187,#a99da2);
---accent:var(--strength);--skin:light-dark(#dccbd0,#4a363d);--rest:light-dark(#c4b0b6,#69525a);--deep:#1f1115;--pale:#fbeef1;--card:#ffb8c6;--night:#3a1520;--hot:#d92b3a;
---h0:light-dark(#f1e7e9,#f6e4e8);--h1:light-dark(#ffc9d2,#fbb6c1);--h2:light-dark(#f78c9b,#f0808f);--h3:light-dark(#d92b3a,#d23a49);--h4:light-dark(#8a1020,#961a2a)}
+--accent:var(--strength);--skin:light-dark(#dccbd0,#4a363d);--rest:light-dark(#c4b0b6,#69525a);--deep:#1f1115;--pale:#fbeef1;--card:#ffb8c6;--night:#3a1520;--glow:#ffb8c6;--dim:#8a4a5a;--hot:#d92b3a;
+--h1:light-dark(#ffc9d2,#5e2430);--h2:light-dark(#f78c9b,#96323f);--h3:light-dark(#d92b3a,#d64350);--h4:light-dark(#8a1020,#ff9aa5)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -63,10 +62,10 @@ i.sw{width:13px;height:13px;border-radius:3px;flex:none;display:inline-block}
 #heat rect[data-d]{cursor:pointer}#heat rect[data-d]:hover{stroke:var(--ink);stroke-width:2}
 #day{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 /* muscles */
-#body{--off:#f6f9ff;--most:#07174a;background:light-dark(#dbe5f6,#c5d2ea);border-radius:10px;padding:18px 8px 14px;color:var(--deep);align-self:start}:root[data-color=pink] #body{--off:#fff7f9;--most:#4a0410;background:light-dark(#f7e2e7,#e4c9d0)}
-#figs{display:flex;justify-content:center;gap:12px}#figs svg{height:clamp(370px,50vw,540px);max-width:49%}#figs text{fill:var(--deep)}
-.skin{fill:var(--skin)}.mus{stroke:var(--skin);stroke-width:.6}#body .skin{fill:#a9b9d6}:root[data-color=pink] #body .skin{fill:#cfa9b3}#body .mus{stroke:#7f93b8;stroke-width:.8;transition:fill .4s}:root[data-color=pink] #body .mus{stroke:#a87d88}
-.mkey{display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;margin-top:8px}.mkey i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg in oklab,var(--off),var(--hot) 55%,var(--most));box-shadow:0 0 0 1px #0003}
+#body{--off:#364468;background:#0d1529;border-radius:10px;padding:18px 8px 14px;color:var(--pale);align-self:start}:root[data-color=pink] #body{--off:#583f48;background:#1a0e12}
+#figs{display:flex;justify-content:center;gap:12px}#figs svg{height:clamp(370px,50vw,540px);max-width:49%}#figs text{fill:var(--pale)}
+.skin{fill:var(--skin)}.mus{stroke:var(--skin);stroke-width:.6}#body .skin{fill:#1d2843}:root[data-color=pink] #body .skin{fill:#33222a}#body .mus{stroke:#0d1529;stroke-width:.8;transition:fill .4s}
+.mkey{display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;margin-top:8px}.mkey i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg in oklab,var(--off),var(--hot) 55%,var(--glow))}
 .mrow{display:grid;grid-template-columns:96px minmax(0,1fr) 146px;gap:12px;align-items:center;padding:5px 0;font-size:15px}
 .mrow b{font-weight:600}.mrow span:last-child{text-align:right;color:var(--soft)}
 .track{height:10px;background:var(--mute);border-radius:3px}.track div{height:100%;border-radius:0 4px 4px 0}
@@ -147,7 +146,7 @@ section{scroll-margin-top:8px}
 <p class="soft" id="yt"></p><div class="scroll" id="hs"><svg id="heat"></svg></div><div class="key" id="hk" style="margin-top:10px"></div><div id="day"></div></div></section>
 <section class="band" id="templates"><div class="in"><div class="row apart"><h2>Templates</h2><button id="tnew">New template</button></div><p class="soft" style="margin-top:8px">Pick one and your exercises are filled in with the weights you used last time.</p><div id="tl"></div><button class="link" id="tback" hidden>Bring back Push, Pull and Leg day</button></div></section>
 <section class="band" id="goals"><div class="in"><div class="row apart"><h2 id="gh">Goals</h2><button id="gadd">Add a goal</button></div><div id="gl" style="margin-top:16px"></div></div></section>
-<section class="band full" id="muscles"><div class="in two"><div id="body"><div id="figs"></div><p class="mkey"><span>Rested</span><i></i><span>Worked hard</span></p></div><div><h2 id="mh"></h2><p class="soft" style="margin:8px 0 14px">The harder you work a muscle, the darker it gets. It lightens again over a week. Tap one to see what worked it.</p><div id="ml"></div></div></div></section>
+<section class="band full" id="muscles"><div class="in two"><div id="body"><div id="figs"></div><p class="mkey"><span>Rested</span><i></i><span>Worked hard</span></p></div><div><h2 id="mh"></h2><p class="soft" style="margin:8px 0 14px">The harder you work a muscle, the brighter it glows. It fades over a week. Tap one to see what worked it.</p><div id="ml"></div></div></div></section>
 <section class="band full" id="sports"><div class="in"><h2>Your sports</h2><div class="chips" id="sa" role="radiogroup" aria-label="Sport"></div>
 <div class="pick" style="max-width:560px"><select id="sr" aria-label="Time span"><option value="0">All time</option><option value="365">Last 12 months</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option></select><select id="sk" aria-label="Kind of session"></select></div><p id="sn" role="status"></p>
 <div id="sbody"><div class="pb" id="st"></div><div class="two" style="margin-top:28px"><div><select id="sm" aria-label="Stat to chart"></select><p id="sp" style="margin-top:12px"></p><svg class="chart" id="sline"></svg><div id="smix" style="margin-top:20px"></div></div><div><h3 style="font-size:20px;margin-bottom:12px">What stands out</h3><div id="si"></div></div></div>
